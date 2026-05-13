@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Tasks</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <h1>My Tasks</h1>
+    <p class="subtitle" id="today-date"></p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-num" id="stat-total">0</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-pending">0</span>
+      <span class="stat-label">Pending</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-done">0</span>
+      <span class="stat-label">Done</span>
+    </div>
+  </div>
+
+  <!-- Add task -->
+  <div class="add-row">
+    <input type="text" id="new-task" placeholder="Add a new task…" maxlength="200" />
+    <select class="priority-select" id="priority-select">
+      <option value="low">🟢 Low</option>
+      <option value="medium" selected>🟡 Med</option>
+      <option value="high">🔴 High</option>
+    </select>
+    <button class="btn-add" onclick="addTask()">+ Add</button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+    <button class="filter-btn" onclick="setFilter('pending', this)">Pending</button>
+    <button class="filter-btn" onclick="setFilter('done', this)">Done</button>
+    <button class="filter-btn" onclick="setFilter('high', this)">🔴 High</button>
+    <button class="filter-btn" onclick="setFilter('medium', this)">🟡 Medium</button>
+    <button class="filter-btn" onclick="setFilter('low', this)">🟢 Low</button>
+  </div>
+
+  <!-- Task list -->
+  <div class="task-list" id="task-list"></div>
+
+  <!-- Clear completed -->
+  <div class="clear-done" id="clear-done-row" style="display:none">
+    <button onclick="clearDone()">✕ Clear completed tasks</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
